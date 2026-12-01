@@ -46,8 +46,9 @@ L'occupation du sol (forêt, zones résidentielles, cours d'eau, cultures…) es
 Le transfer learning divise le nombre d'erreurs par environ 2,5 (92 erreurs contre 236 sur 2 700 images de test). Le ResNet18 est plus lent par epoch, mais converge en beaucoup moins d'epochs grâce à son pré-entraînement.
 
 ### Matrices de confusion (ensemble de test)
+<img width="1672" height="670" alt="image" src="https://github.com/user-attachments/assets/8bfdee5c-35e4-45f7-ba51-cb8f866830b8" />
 
-![Matrices de confusion](matrices_confusion.png)
+![Matrices de confusion]
 
 ### Analyse des erreurs
 
