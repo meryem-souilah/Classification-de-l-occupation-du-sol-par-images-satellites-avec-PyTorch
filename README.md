@@ -48,7 +48,7 @@ Le transfer learning divise le nombre d'erreurs par environ 2,5 (92 erreurs cont
 ### Matrices de confusion (ensemble de test)
 <img width="1672" height="670" alt="image" src="https://github.com/user-attachments/assets/8bfdee5c-35e4-45f7-ba51-cb8f866830b8" />
 
-![Matrices de confusion]
+Matrices de confusion
 
 ### Analyse des erreurs
 
