@@ -55,8 +55,7 @@ Pour les deux modèles : entropie croisée, sauvegarde de la meilleure epoch sur
 
 Le transfer learning divise le nombre d'erreurs par environ 2,5 (92 erreurs contre 236 sur 2 700 images de test). Le ResNet18 est plus lent par epoch, mais converge en beaucoup moins d'epochs grâce à son pré-entraînement.
 
-Matrices de confusion<img width="1721" height="754" alt="image" src="https://github.com/user-attachments/assets/2f70a2a6-78f3-4560-8420-86e32969be90" />
-
+![Matrices de confusion](matrices_confusion.png)
 
 ### Analyse des erreurs
 
@@ -91,27 +90,26 @@ Le fait que le ResNet18 commette les mêmes confusions (moins souvent) indique q
 
 Pour chaque classe, l'IoU mesure le recouvrement entre le masque prédit et le vrai masque (intersection divisée par l'union). Contrairement à la précision pixel par pixel, il n'est pas faussé par les classes majoritaires. Le **mIoU** est la moyenne des IoU des 5 classes.
 
-### Résultats (ensemble de test)
+### Résultats
 
-| Classe | IoU test |
-|---|---|
-| Autre | ⟨à compléter⟩ |
-| Bâtiment | ⟨à compléter⟩ |
-| Boisement | ⟨à compléter⟩ |
-| Eau | ⟨à compléter⟩ |
-| Route | ⟨à compléter⟩ |
-| **mIoU** | **⟨à compléter⟩** |
+| Epoch | Loss d'entraînement | mIoU validation |
+|---|---|---|
+| 1 | 0,912 | 0,320 |
+| 2 | 0,551 | 0,332 |
+| 3 | 0,441 | **0,439** (meilleur modèle, conservé) |
+| 4 | 0,377 | 0,421 |
+| 5 | 0,390 | 0,378 |
+| 6 | 0,398 | 0,430 |
 
-Durée d'entraînement (CPU) : ⟨à compléter⟩ min.
+**Meilleur mIoU en validation : 0,439**, atteint à la 3ᵉ epoch. Durée d'entraînement : 24,5 min sur CPU.
 
 ### Analyse
 
-⟨à compléter avec les résultats⟩
+Ce résultat constitue une **première base de référence**, obtenue dans un cadre volontairement contraint (CPU, environ 10 % des tuiles d'entraînement, résolution divisée par 4, 6 epochs). Plusieurs observations orientent les améliorations :
 
-Deux facteurs pèsent sur les classes fines comme les routes et les bâtiments :
-
-- le **déséquilibre des classes** : elles n'occupent qu'une petite part des pixels, et le modèle les voit donc beaucoup moins pendant l'entraînement ;
-- la **réduction de résolution** (512 → 128 pixels), choisie pour entraîner sur CPU : une route de quelques mètres de large ne couvre plus que 1 ou 2 pixels.
+- **L'entraînement devient instable après la 4ᵉ epoch** : la loss d'entraînement remonte légèrement et le mIoU de validation fluctue. Le learning rate est probablement trop élevé pour cette phase ; une **diminution progressive du learning rate** (scheduler) devrait stabiliser l'apprentissage. La sauvegarde du meilleur modèle sur la validation permet de conserver la version de la 3ᵉ epoch.
+- **Le déséquilibre des classes** pèse sur les classes fines comme les routes et les bâtiments : elles n'occupent qu'une petite part des pixels, et le modèle les voit beaucoup moins pendant l'entraînement.
+- **La réduction de résolution** (512 → 128 pixels) fait perdre les objets fins : une route de quelques mètres de large ne couvre plus que 1 ou 2 pixels.
 
 ---
 
@@ -120,6 +118,7 @@ Deux facteurs pèsent sur les classes fines comme les routes et les bâtiments :
 - **Utiliser les 13 bandes spectrales de Sentinel-2** (version multispectrale d'EuroSAT) : le proche infrarouge et des indices comme le NDVI devraient mieux séparer l'eau des routes et les différents types de végétation
 - **Augmentation de données** (rotations, retournements) : une image vue du ciel n'a pas d'orientation privilégiée
 - **Entraînement sur GPU** : plus d'epochs, toutes les tuiles de LandCover.ai et leur pleine résolution
+- **Scheduler de learning rate** pour stabiliser la fin de l'entraînement de la segmentation
 - **Fonctions de perte adaptées au déséquilibre** (Dice loss, pondération des classes) pour améliorer la segmentation des routes et des bâtiments
 - Learning rates différenciés entre les couches pré-entraînées et les nouvelles couches
 - Appliquer le modèle de segmentation sur une orthophoto complète et exporter le masque en **raster géoréférencé** pour l'exploiter dans un SIG (QGIS)
