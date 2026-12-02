@@ -55,7 +55,8 @@ Pour les deux modèles : entropie croisée, sauvegarde de la meilleure epoch sur
 
 Le transfer learning divise le nombre d'erreurs par environ 2,5 (92 erreurs contre 236 sur 2 700 images de test). Le ResNet18 est plus lent par epoch, mais converge en beaucoup moins d'epochs grâce à son pré-entraînement.
 
-![Matrices de confusion](matrices_confusion.png)
+Matrices de confusion<img width="1727" height="740" alt="image" src="https://github.com/user-attachments/assets/78838253-83d7-403d-9448-c318bba74c8b" />
+
 
 ### Analyse des erreurs
 
